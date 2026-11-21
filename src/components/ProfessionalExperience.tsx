@@ -1,23 +1,27 @@
-import { experiences } from '../data/portfolio';
+import { useLanguage } from '../i18n/LanguageContext';
+import { getTranslations } from '../i18n/translations';
 import SectionHeading from './ui/SectionHeading';
 import Reveal from './ui/Reveal';
 
 function ProfessionalExperience() {
+  const { lang } = useLanguage();
+  const t = getTranslations(lang);
+
   return (
     <section id="experience" className="section rule-top bg-base-900/40">
       <div className="container grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
         <SectionHeading
-          eyebrow="Parcours"
+          eyebrow={t.experience.eyebrow}
           title={
             <>
-              Expériences <span className="italic text-accent-indigo">professionnelles</span>
+              {t.experience.title[0]}<span className="italic text-accent-indigo">{t.experience.title[1]}</span>
             </>
           }
-          subtitle="Enseignement, développement freelance et mission en entreprise : les contextes dans lesquels je travaille."
+          subtitle={t.experience.subtitle}
         />
 
         <ol className="border-l border-[rgb(var(--rule))] pl-7 sm:pl-9">
-          {experiences.map((exp, index) => (
+          {t.experience.items.map((exp, index) => (
             <li key={`${exp.company}-${index}`} className={`relative ${index > 0 ? 'mt-11' : ''}`}>
               <span
                 className={`absolute -left-[calc(1.75rem+4px)] top-2 h-[9px] w-[9px] rounded-full border-2 border-base-950 sm:-left-[calc(2.25rem+4px)] ${

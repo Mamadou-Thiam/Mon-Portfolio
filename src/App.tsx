@@ -11,9 +11,13 @@ import Contact from './components/Contact';
 import Footer from './components/Footer';
 import WhatsAppFloat from './components/WhatsAppFloat';
 import BlogPage from './pages/BlogPage';
+import { useLanguage } from './i18n/LanguageContext';
+import { getTranslations } from './i18n/translations';
 
 function App() {
   const [isBlog, setIsBlog] = useState(() => window.location.hash === '#/blog');
+  const { lang } = useLanguage();
+  const t = getTranslations(lang);
 
   useEffect(() => {
     const onHash = () => {
@@ -31,7 +35,7 @@ function App() {
   return (
     <div className="min-h-screen overflow-x-clip bg-base-950 pb-20 md:pb-0">
       <a href="#main" className="skip-link">
-        Aller au contenu
+        {t.skipToContent}
       </a>
       <Navbar />
 

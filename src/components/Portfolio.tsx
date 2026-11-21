@@ -1,13 +1,14 @@
 import { ArrowUpRight } from 'lucide-react';
-import { highlightedProjectTitles, projects, type Project, type ProjectCategory } from '../data/portfolio';
+import { useLanguage } from '../i18n/LanguageContext';
+import { getTranslations, type Project, type ProjectCategory } from '../i18n/translations';
 import SectionHeading from './ui/SectionHeading';
 import Reveal from './ui/Reveal';
 
-function ProjectLink({ project }: { project: Project }) {
+function ProjectLink({ project, t }: { project: Project; t: ReturnType<typeof getTranslations> }) {
   if (!project.url) {
     return (
       <span className="text-sm text-[rgb(var(--highlight-muted))]">
-        {project.context ?? 'Projet sans démonstration publique'}
+        {project.context ?? t.portfolio.noDemo}
       </span>
     );
   }
@@ -17,23 +18,23 @@ function ProjectLink({ project }: { project: Project }) {
       href={project.url}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label={`Voir ${project.title} (nouvel onglet)`}
+      aria-label={t.portfolio.viewProjectAria(project.title)}
       className="link-text text-[rgb(var(--highlight-text))] hover:!text-[rgb(var(--highlight-accent))]"
     >
-      Voir le projet
+      {t.portfolio.viewProject}
       <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true" />
     </a>
   );
 }
 
-function HighlightProject({ project, index }: { project: Project; index: number }) {
+function HighlightProject({ project, index, t }: { project: Project; index: number; t: ReturnType<typeof getTranslations> }) {
   return (
     <Reveal delay={(index % 2) * 70}>
       <article className="group">
         {project.image && (
           <img
             src={project.image}
-            alt={`Couverture du projet ${project.title}`}
+            alt={t.portfolio.coverAlt(project.title)}
             loading="lazy"
             className="w-full border border-[rgb(var(--highlight-rule)_/_0.15)] object-cover"
           />
@@ -41,7 +42,7 @@ function HighlightProject({ project, index }: { project: Project; index: number 
         <div className="mt-5 flex items-start justify-between gap-4">
           <div>
             <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[rgb(var(--highlight-accent))]">
-              {String(index + 1).padStart(2, '0')} — {project.context ?? project.category}
+              {String(index + 1).padStart(2, '0')} — {project.context ?? t.portfolio.categoryLabels[project.category]}
             </p>
             <h3 className="mt-2 font-display text-2xl tracking-[-0.01em] text-[rgb(var(--highlight-text))] sm:text-3xl">
               {project.title}
@@ -66,7 +67,7 @@ function HighlightProject({ project, index }: { project: Project; index: number 
           ))}
         </ul>
         <div className="mt-6">
-          <ProjectLink project={project} />
+          <ProjectLink project={project} t={t} />
         </div>
       </article>
     </Reveal>
@@ -74,7 +75,10 @@ function HighlightProject({ project, index }: { project: Project; index: number 
 }
 
 function Portfolio() {
-  const highlights = highlightedProjectTitles
+  const { lang } = useLanguage();
+  const t = getTranslations(lang);
+  const projects = t.portfolio.items;
+  const highlights = t.portfolio.highlightedProjectTitles
     .map((title) => projects.find((project) => project.title === title))
     .filter((project): project is Project => Boolean(project));
   const others = projects.filter((project) => !project.highlight);
@@ -91,34 +95,33 @@ function Portfolio() {
       <div className="container">
         <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
           <SectionHeading
-            eyebrow="Projets"
+            eyebrow={t.portfolio.eyebrow}
             title={
               <>
-                Des réalisations <span className="italic text-accent-indigo">concrètes</span>
+                {t.portfolio.title[0]}<span className="italic text-accent-indigo">{t.portfolio.title[1]}</span>
               </>
             }
-            subtitle="Applications web, outils métier et infrastructures : une sélection de projets menés en freelance, en mission ou en autodidacte."
+            subtitle={t.portfolio.subtitle}
           />
           <span className="shrink-0 text-sm text-slate-400">
-            {String(projects.length).padStart(2, '0')} projets référencés
+            {t.portfolio.count(projects.length)}
           </span>
         </div>
 
-        {/* Sélection mise en avant : seuls ces projets ont une couverture. */}
         <Reveal>
           <div className="mt-14 bg-[rgb(var(--highlight-bg))] px-6 pb-10 pt-8 sm:px-10 sm:pb-14 sm:pt-10 lg:px-14">
             <div className="flex items-baseline justify-between gap-4 border-b border-[rgb(var(--highlight-rule)_/_0.15)] pb-4">
               <h3 className="text-xs font-semibold uppercase tracking-[0.18em] text-[rgb(var(--highlight-text))]">
-                Sélection mise en avant
+                {t.portfolio.highlightTitle}
               </h3>
               <span className="shrink-0 text-xs tabular-nums text-[rgb(var(--highlight-muted))]">
-                {String(highlights.length).padStart(2, '0')} projets
+                {t.portfolio.highlightCount(highlights.length)}
               </span>
             </div>
 
             <div className="mt-9 grid gap-x-10 gap-y-14 sm:grid-cols-2">
               {highlights.map((project, index) => (
-                <HighlightProject key={project.title} project={project} index={index} />
+                <HighlightProject key={project.title} project={project} index={index} t={t} />
               ))}
             </div>
           </div>
@@ -128,10 +131,10 @@ function Portfolio() {
           <div className="mt-16 border-t border-[rgb(var(--rule))] pt-10">
             <div className="flex items-baseline justify-between gap-4">
               <h3 className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-400">
-                Autres réalisations
+                {t.portfolio.othersTitle}
               </h3>
               <span className="shrink-0 text-xs tabular-nums text-slate-400">
-                {String(others.length).padStart(2, '0')} projets
+                {t.portfolio.othersCount(others.length)}
               </span>
             </div>
             <div className="mt-6 space-y-10">
@@ -139,10 +142,10 @@ function Portfolio() {
                 <div key={category}>
                   <div className="flex items-baseline justify-between gap-4 border-b border-[rgb(var(--rule))] pb-3">
                     <h4 className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-400">
-                      {category}
+                      {t.portfolio.categoryLabels[category]}
                     </h4>
                     <span className="shrink-0 text-xs tabular-nums text-slate-400">
-                      {String(items.length).padStart(2, '0')} projets
+                      {t.portfolio.othersCount(items.length)}
                     </span>
                   </div>
                   <ul>
@@ -159,13 +162,13 @@ function Portfolio() {
                                 href={project.url}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                aria-label={`Voir ${project.title} (nouvel onglet)`}
+                                aria-label={t.portfolio.viewProjectAria(project.title)}
                                 className="text-slate-400 transition-colors hover:text-accent-indigo"
                               >
                                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                               </a>
                             )}
-                            {!project.url && <span className="text-xs text-slate-400">Projet local</span>}
+                            {!project.url && <span className="text-xs text-slate-400">{t.portfolio.localProject}</span>}
                           </div>
                         </div>
                       </li>

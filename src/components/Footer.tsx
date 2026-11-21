@@ -1,12 +1,16 @@
 import { ArrowUp, Download, Github, Linkedin, Mail } from 'lucide-react';
-import { cvFiles, navLinks, profile } from '../data/portfolio';
-
-const secondaryLinks = [
-  { id: 'education', label: 'Formation' },
-  { id: 'certifications', label: 'Certifications' },
-];
+import { profile } from '../i18n/translations';
+import { useLanguage } from '../i18n/LanguageContext';
+import { getTranslations } from '../i18n/translations';
 
 function Footer() {
+  const { lang } = useLanguage();
+  const t = getTranslations(lang);
+  const secondaryLinks = [
+    { id: 'education', label: t.education.educationTitle },
+    { id: 'certifications', label: t.education.certificationsTitle },
+  ];
+
   return (
     <footer className="rule-top bg-base-950">
       <div className="container py-14">
@@ -16,8 +20,7 @@ function Footer() {
               Mamadou <span className="italic text-accent-indigo">Thiam</span>
             </p>
             <p className="mt-4 max-w-md text-sm leading-relaxed text-slate-400">
-              {profile.role}. Instructeur en développement web et concepteur d’infrastructures cloud
-              basé à Dakar.
+              {t.profileRole}. {t.footer.roleSuffix}
             </p>
             <div className="mt-6 flex flex-wrap gap-x-6 gap-y-3 text-sm">
               <a
@@ -48,28 +51,23 @@ function Footer() {
             </div>
           </div>
 
-          <nav aria-label="Navigation du pied de page">
-            <h2 className="text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-500">Navigation</h2>
+          <nav aria-label={t.footer.navAria}>
+            <h2 className="text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-500">{t.footer.navTitle}</h2>
             <ul className="mt-4 space-y-2.5">
-              {[...navLinks, ...secondaryLinks].map((link) => (
+              {[...t.navLinks, ...secondaryLinks].map((link) => (
                 <li key={link.id}>
                   <a href={`#${link.id}`} className="text-sm text-slate-400 transition-colors hover:text-white">
                     {link.label}
                   </a>
                 </li>
               ))}
-              <li>
-                <a href="#/blog" className="text-sm text-slate-400 transition-colors hover:text-white">
-                  Journal
-                </a>
-              </li>
             </ul>
           </nav>
 
           <div>
-            <h2 className="text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-500">Documents</h2>
+            <h2 className="text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-500">{t.footer.docsTitle}</h2>
             <ul className="mt-4 space-y-3">
-              {cvFiles.map((cv) => (
+              {t.cvFiles.map((cv) => (
                 <li key={cv.file}>
                   <a
                     href={cv.file}
@@ -86,21 +84,21 @@ function Footer() {
               {profile.location}
               <br />
               {profile.phone}
+              <br />
+              {profile.phone2}
             </p>
           </div>
         </div>
 
         <div className="mt-14 flex flex-col gap-4 border-t border-[rgb(var(--rule))] pt-6 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between">
-          <p>
-            © {new Date().getFullYear()} {profile.name}. Tous droits réservés.
-          </p>
-          <p>Conçu et développé avec React, TypeScript et Tailwind CSS.</p>
+          <p>{t.footer.rights(new Date().getFullYear(), profile.name)}</p>
+          <p>{t.footer.builtWith}</p>
           <button
             type="button"
             onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
             className="inline-flex items-center gap-2 text-slate-400 transition-colors hover:text-accent-indigo"
           >
-            Retour en haut
+            {t.footer.backToTop}
             <ArrowUp className="h-3.5 w-3.5" aria-hidden="true" />
           </button>
         </div>

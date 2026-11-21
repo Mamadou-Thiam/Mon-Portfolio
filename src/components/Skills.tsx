@@ -1,19 +1,23 @@
-import { skillCategories } from '../data/portfolio';
+import { useLanguage } from '../i18n/LanguageContext';
+import { getTranslations } from '../i18n/translations';
 import SectionHeading from './ui/SectionHeading';
 import Reveal from './ui/Reveal';
 
 function Skills() {
+  const { lang } = useLanguage();
+  const t = getTranslations(lang);
+
   return (
     <section id="skills" className="section rule-top bg-base-900/40">
       <div className="container">
         <SectionHeading
-          eyebrow="Compétences"
-          title="Une stack complète, du socle à l’interface"
-          subtitle="Technologies et outils utilisés dans mes projets et missions. Aucune notation arbitraire : ce qui compte, c’est ce que j’ai construit avec."
+          eyebrow={t.skills.eyebrow}
+          title={t.skills.title}
+          subtitle={t.skills.subtitle}
         />
 
         <div className="mt-14 grid gap-x-12 border-t border-[rgb(var(--rule))] md:grid-cols-2">
-          {skillCategories.map((category, index) => (
+          {t.skills.categories.map((category, index) => (
             <Reveal key={category.title} delay={(index % 2) * 70}>
               <article className="border-b border-[rgb(var(--rule))] py-7">
                 <div className="flex items-baseline gap-4">

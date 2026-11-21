@@ -1,22 +1,26 @@
-import { certifications, education } from '../data/portfolio';
+import { useLanguage } from '../i18n/LanguageContext';
+import { getTranslations } from '../i18n/translations';
 import SectionHeading from './ui/SectionHeading';
 import Reveal from './ui/Reveal';
 
 function Education() {
+  const { lang } = useLanguage();
+  const t = getTranslations(lang);
+
   return (
     <section id="education" className="section rule-top">
       <div className="container">
         <SectionHeading
-          eyebrow="Formation & certifications"
-          title="Un parcours construit dans la durée"
-          subtitle="Diplômes, bootcamps et certifications qui soutiennent ma pratique de l’infrastructure et du développement."
+          eyebrow={t.education.eyebrow}
+          title={t.education.title}
+          subtitle={t.education.subtitle}
         />
 
         <div className="mt-14 grid gap-14 lg:grid-cols-[1.15fr_0.85fr] lg:gap-20">
           <div>
-            <h3 className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-500">Formation</h3>
+            <h3 className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-500">{t.education.educationTitle}</h3>
             <ol className="mt-5 border-t border-[rgb(var(--rule))]">
-              {education.map((item, index) => (
+              {t.education.items.map((item, index) => (
                 <Reveal key={`${item.title}-${index}`} delay={(index % 3) * 50}>
                   <li className="grid gap-2 border-b border-[rgb(var(--rule))] py-5 sm:grid-cols-[6rem_1fr] sm:gap-5">
                     <span className="text-xs tabular-nums text-accent-indigo">{item.period}</span>
@@ -32,9 +36,9 @@ function Education() {
           </div>
 
           <div id="certifications">
-            <h3 className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-500">Certifications</h3>
+            <h3 className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-500">{t.education.certificationsTitle}</h3>
             <ul className="mt-5 border-t border-[rgb(var(--rule))]">
-              {certifications.map((cert, index) => {
+              {t.education.certifications.map((cert, index) => {
                 const Icon = cert.icon;
                 return (
                   <Reveal key={cert.title} delay={(index % 3) * 50}>

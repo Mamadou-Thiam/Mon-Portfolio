@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react';
 import { ArrowLeft, ArrowRight, BookOpen, Calendar, Moon, Play, Sun, X } from 'lucide-react';
 import { articleCategories, blogArticles, type ArticleCategory, type BlogArticle } from '../data/blogArticles';
 import { useTheme } from '../hooks/useTheme';
+import { useLanguage } from '../i18n/LanguageContext';
+import { getTranslations } from '../i18n/translations';
 import { navigateTo } from '../utils/navigation';
 import MobileBottomNav from '../components/MobileBottomNav';
 import WhatsAppFloat from '../components/WhatsAppFloat';
@@ -13,6 +15,8 @@ function BlogPage() {
   const [article, setArticle] = useState<BlogArticle | null>(null);
   const [lightbox, setLightbox] = useState<string | null>(null);
   const { theme, toggleTheme } = useTheme();
+  const { lang, setLang } = useLanguage();
+  const t = getTranslations(lang);
 
   const goHome = () => {
     window.location.hash = '';
@@ -49,14 +53,14 @@ function BlogPage() {
   return (
     <div className="min-h-screen overflow-x-clip bg-base-950 pb-20 md:pb-0">
       <a href="#journal-content" className="skip-link">
-        Aller au contenu
+        {t.blog.skipToContent}
       </a>
       <header className="fixed inset-x-0 top-0 z-50 border-b border-[rgb(var(--rule))] bg-base-950/95">
-        <nav className="container flex h-[72px] items-center justify-between gap-4" aria-label="Navigation du journal">
+        <nav className="container flex h-[72px] items-center justify-between gap-4" aria-label={t.blog.navAria}>
           <button
             onClick={goHome}
             className="flex items-center font-display text-xl tracking-[-0.02em] text-white"
-            aria-label="Mamadou THIAM — retour à l'accueil"
+            aria-label={t.blog.homeAria}
           >
             <span>
               Mamadou <span className="italic">Thiam</span>
@@ -64,12 +68,32 @@ function BlogPage() {
           </button>
 
           <div className="flex items-center gap-2 sm:gap-3">
+            <div className="flex items-center gap-1.5 text-xs font-semibold tracking-[0.08em]" aria-label={lang === 'fr' ? 'Choisir la langue' : 'Choose language'}>
+              <button
+                type="button"
+                onClick={() => setLang('fr')}
+                className={`transition-colors ${lang === 'fr' ? 'text-accent-indigo' : 'text-slate-400 hover:text-white'}`}
+                aria-pressed={lang === 'fr'}
+              >
+                FR
+              </button>
+              <span className="text-slate-600">|</span>
+              <button
+                type="button"
+                onClick={() => setLang('en')}
+                className={`transition-colors ${lang === 'en' ? 'text-accent-indigo' : 'text-slate-400 hover:text-white'}`}
+                aria-pressed={lang === 'en'}
+              >
+                EN
+              </button>
+            </div>
+
             <button
               onClick={toggleTheme}
               className="flex h-9 w-9 items-center justify-center text-slate-400 transition-colors hover:text-accent-indigo"
-              aria-label={theme === 'dark' ? 'Passer en mode clair' : 'Passer en mode sombre'}
+              aria-label={theme === 'dark' ? t.nav.lightMode : t.nav.darkMode}
               aria-pressed={theme === 'dark'}
-              title={theme === 'dark' ? 'Mode clair' : 'Mode sombre'}
+              title={theme === 'dark' ? t.nav.lightModeTitle : t.nav.darkModeTitle}
             >
               <span key={theme} className="inline-flex animate-icon-in">
                 {theme === 'dark' ? <Sun className="h-[18px] w-[18px]" /> : <Moon className="h-[18px] w-[18px]" />}
@@ -78,7 +102,7 @@ function BlogPage() {
 
             <button onClick={goHome} className="btn-quiet hidden px-4 py-2 text-xs sm:inline-flex">
               <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-              Accueil
+              {t.blog.home}
             </button>
           </div>
         </nav>
@@ -92,17 +116,15 @@ function BlogPage() {
             onBack={() => setArticle(null)}
             onOpen={(post) => setArticle(post)}
             onLightbox={setLightbox}
+            t={t}
           />
         ) : (
           <div className="container pb-24 pt-[120px]">
-            <span className="eyebrow">Journal</span>
+            <span className="eyebrow">{t.blog.eyebrow}</span>
             <h1 className="kicker mt-5 max-w-3xl">
-              IA, <span className="italic text-accent-indigo">développement</span> &amp; DevOps
+              {t.blog.title[0]}<span className="italic text-accent-indigo">{t.blog.title[1]}</span>{t.blog.title[2]}
             </h1>
-            <p className="lead mt-5">
-              Articles, retours d'expérience et conseils concrets sur mon métier de développeur full-stack
-              et d'encadrant de projets numériques.
-            </p>
+            <p className="lead mt-5">{t.blog.subtitle}</p>
 
             <div className="mt-14 flex flex-wrap items-baseline justify-between gap-4 border-b border-[rgb(var(--rule))] pb-4">
               <div className="flex flex-wrap gap-2">
@@ -117,12 +139,12 @@ function BlogPage() {
                         : 'border-[rgb(var(--rule))] text-slate-400 hover:border-accent-indigo hover:text-accent-indigo'
                     }`}
                   >
-                    {item}
+                    {item === 'Tous' ? t.blog.all : item}
                   </button>
                 ))}
               </div>
               <span className="shrink-0 text-xs tabular-nums text-slate-500">
-                {visible.length} article{visible.length > 1 ? 's' : ''}
+                {t.blog.articleCount(visible.length)}
               </span>
             </div>
 
@@ -134,7 +156,7 @@ function BlogPage() {
                 >
                   <button
                     onClick={() => setArticle(post)}
-                    aria-label={`Lire l'article : ${post.title}`}
+                    aria-label={t.blog.readArticleAria(post.title)}
                     className="block text-left"
                   >
                     <img
@@ -160,12 +182,12 @@ function BlogPage() {
                       </span>
                       <span className="flex items-center gap-1.5">
                         <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
-                        {post.readTime} de lecture
+                        {t.blog.readTime(post.readTime)}
                       </span>
                     </div>
                     <p className="mt-4 max-w-2xl text-sm leading-[1.75] text-slate-400">{post.excerpt}</p>
                     <button onClick={() => setArticle(post)} className="link-text mt-5">
-                      Lire l'article
+                      {t.blog.readArticle}
                       <ArrowRight className="h-4 w-4" aria-hidden="true" />
                     </button>
                   </div>
@@ -178,12 +200,10 @@ function BlogPage() {
 
       <footer className="border-t border-[rgb(var(--rule))]">
         <div className="container flex flex-col items-start justify-between gap-4 py-8 sm:flex-row sm:items-center">
-          <p className="text-sm text-slate-500">
-            © {new Date().getFullYear()} Mamadou THIAM — Développeur full-stack
-          </p>
+          <p className="text-sm text-slate-500">{t.blog.footer(new Date().getFullYear())}</p>
           <button onClick={goHome} className="link-text">
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-            Retour à l'accueil
+            {t.blog.backHome}
           </button>
         </div>
       </footer>
@@ -197,18 +217,18 @@ function BlogPage() {
           onClick={() => setLightbox(null)}
           role="dialog"
           aria-modal="true"
-          aria-label="Photo agrandie"
+          aria-label={t.blog.lightboxLabel}
         >
           <button
             onClick={() => setLightbox(null)}
-            aria-label="Fermer"
+            aria-label={t.blog.lightboxClose}
             className="absolute right-5 top-5 flex h-10 w-10 items-center justify-center text-white transition-colors hover:text-accent-indigo"
           >
             <X className="h-6 w-6" />
           </button>
           <img
             src={lightbox}
-            alt="Photo agrandie"
+            alt={t.blog.lightboxAlt}
             className="max-h-[90vh] max-w-full border border-[rgb(var(--rule))] object-contain"
             onClick={(event) => event.stopPropagation()}
           />
@@ -224,12 +244,14 @@ function ArticleView({
   onBack,
   onOpen,
   onLightbox,
+  t,
 }: {
   post: BlogArticle;
   articles: BlogArticle[];
   onBack: () => void;
   onOpen: (post: BlogArticle) => void;
   onLightbox: (src: string) => void;
+  t: ReturnType<typeof getTranslations>;
 }) {
   const index = articles.findIndex((item) => item.id === post.id);
   const previous = index > 0 ? articles[index - 1] : null;
@@ -240,7 +262,7 @@ function ArticleView({
     <article className="container pb-24 pt-[120px]">
       <button onClick={onBack} className="link-text">
         <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-        Tous les articles
+        {t.blog.allArticles}
       </button>
 
       <div className="mx-auto mt-10 max-w-3xl">
@@ -253,7 +275,7 @@ function ArticleView({
           </span>
           <span className="flex items-center gap-1.5">
             <BookOpen className="h-4 w-4" aria-hidden="true" />
-            {post.readTime} de lecture
+            {t.blog.readTime(post.readTime)}
           </span>
         </div>
 
@@ -286,7 +308,7 @@ function ArticleView({
           <div className="mt-12">
             <div className="mb-4 flex items-center gap-2 text-white">
               <Play className="h-4 w-4 text-accent-indigo" aria-hidden="true" />
-              <h3 className="font-display text-xl">Vidéo du moment</h3>
+              <h3 className="font-display text-xl">{t.blog.video}</h3>
             </div>
             <video
               src={post.video}
@@ -299,18 +321,18 @@ function ArticleView({
 
         {post.gallery && (
           <div className="mt-12">
-            <h3 className="font-display text-xl text-white">Galerie photos</h3>
+            <h3 className="font-display text-xl text-white">{t.blog.gallery}</h3>
             <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
               {post.gallery.map((src) => (
                 <button
                   key={src}
                   onClick={() => onLightbox(src)}
                   className="aspect-square border border-[rgb(var(--rule))]"
-                  aria-label="Agrandir la photo"
+                  aria-label={t.blog.zoomPhoto}
                 >
                   <img
                     src={src}
-                    alt="Photo de l'événement"
+                    alt={t.blog.eventPhoto}
                     loading="lazy"
                     className="h-full w-full object-cover"
                   />
@@ -327,7 +349,7 @@ function ArticleView({
                 onClick={() => onOpen(previous)}
                 className="border border-[rgb(var(--rule))] p-5 text-left transition-colors hover:border-accent-indigo"
               >
-                <span className="eyebrow">Article précédent</span>
+                <span className="eyebrow">{t.blog.prevArticle}</span>
                 <span className="mt-2 block font-display text-base text-white">{previous.title}</span>
               </button>
             ) : (
@@ -339,7 +361,7 @@ function ArticleView({
                 onClick={() => onOpen(next)}
                 className="border border-[rgb(var(--rule))] p-5 text-right transition-colors hover:border-accent-indigo"
               >
-                <span className="eyebrow">Article suivant</span>
+                <span className="eyebrow">{t.blog.nextArticle}</span>
                 <span className="mt-2 block font-display text-base text-white">{next.title}</span>
               </button>
             )}
@@ -348,7 +370,7 @@ function ArticleView({
 
         {related.length > 0 && (
           <div className="mt-12">
-            <h3 className="font-display text-xl text-white">À lire ensuite</h3>
+            <h3 className="font-display text-xl text-white">{t.blog.readNext}</h3>
             <div className="mt-5 grid gap-4 sm:grid-cols-3">
               {related.map((item) => (
                 <button
@@ -366,7 +388,7 @@ function ArticleView({
                   <span className="block p-4">
                     <span className="eyebrow">{item.category}</span>
                     <span className="mt-2 block font-display text-sm leading-snug text-white">{item.title}</span>
-                    <span className="mt-1 block text-xs text-slate-500">{item.readTime} de lecture</span>
+                    <span className="mt-1 block text-xs text-slate-500">{t.blog.readTime(item.readTime)}</span>
                   </span>
                 </button>
               ))}
@@ -377,7 +399,7 @@ function ArticleView({
         <div className="mt-14 border-t border-[rgb(var(--rule))] pt-8">
           <button onClick={onBack} className="btn-quiet">
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-            Tous les articles
+            {t.blog.allArticles}
           </button>
         </div>
       </div>

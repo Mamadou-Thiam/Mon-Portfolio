@@ -1,7 +1,8 @@
 import { BookOpen, Briefcase, Code2, Home, LayoutGrid, Mail, UserRound, type LucideIcon } from 'lucide-react';
-import { navLinks } from '../data/portfolio';
+import { useLanguage } from '../i18n/LanguageContext';
+import { getTranslations } from '../i18n/translations';
 
-/** Icônes associées aux rubriques existantes, Réutilisées aussi sur le Journal. */
+/** Icônes associées aux rubriques existantes, réutilisées aussi sur le Journal. */
 const navIcons: Record<string, LucideIcon> = {
   home: Home,
   about: UserRound,
@@ -19,13 +20,16 @@ interface MobileBottomNavProps {
 
 /** Barre d'onglets mobile, inspirée d'Instagram, sans ajouter ni retirer de rubrique. */
 function MobileBottomNav({ active, onNavigate }: MobileBottomNavProps) {
+  const { lang } = useLanguage();
+  const t = getTranslations(lang);
+
   return (
     <nav
-      aria-label="Navigation par onglets"
+      aria-label={t.mobileNav.ariaLabel}
       className="fixed inset-x-0 bottom-0 z-40 border-t border-[rgb(var(--rule))] bg-base-950/95 pb-[env(safe-area-inset-bottom)] pt-0.5 md:hidden"
     >
       <ul className="grid grid-cols-7">
-        {navLinks.map((link) => {
+        {t.navLinks.map((link) => {
           const Icon = navIcons[link.id] ?? Home;
           const isActive = active === link.id;
 
@@ -48,7 +52,7 @@ function MobileBottomNav({ active, onNavigate }: MobileBottomNavProps) {
                 />
                 <span
                   className={`transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                    isActive ? 'scale-110' : 'scale-100 group-hover:scale-105'
+                    isActive ? 'scale-110' : 'scale-100'
                   }`}
                 >
                   <Icon

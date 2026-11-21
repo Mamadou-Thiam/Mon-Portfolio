@@ -1,11 +1,15 @@
 import { useState, type FormEvent } from 'react';
 import { ArrowUpRight, Github, Linkedin, Mail, Phone } from 'lucide-react';
-import { profile } from '../data/portfolio';
+import { profile } from '../i18n/translations';
+import { useLanguage } from '../i18n/LanguageContext';
+import { getTranslations } from '../i18n/translations';
 import SectionHeading from './ui/SectionHeading';
 import Reveal from './ui/Reveal';
 
 function Contact() {
   const [sent, setSent] = useState(false);
+  const { lang } = useLanguage();
+  const t = getTranslations(lang);
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -33,13 +37,13 @@ function Contact() {
         <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
           <div>
             <SectionHeading
-              eyebrow="Contact"
+              eyebrow={t.contact.eyebrow}
               title={
                 <>
-                  Parlons de votre <span className="italic text-accent-indigo">projet</span>
+                  {t.contact.title[0]}<span className="italic text-accent-indigo">{t.contact.title[1]}</span>
                 </>
               }
-              subtitle="Un projet, une opportunité ou une question : écrivez-moi, je vous réponds sous 24 à 48 heures."
+              subtitle={t.contact.subtitle}
             />
 
             <Reveal delay={180}>
@@ -57,6 +61,14 @@ function Contact() {
                     <Phone className="h-4 w-4 text-accent-indigo" aria-hidden="true" />
                     <span className="text-sm text-slate-300 transition-colors group-hover:text-white">
                       {profile.phone}
+                    </span>
+                  </a>
+                </li>
+                <li className="border-b border-[rgb(var(--rule))] py-4">
+                  <a href={profile.phone2Href} className="group flex items-center gap-4">
+                    <Phone className="h-4 w-4 text-accent-indigo" aria-hidden="true" />
+                    <span className="text-sm text-slate-300 transition-colors group-hover:text-white">
+                      {profile.phone2}
                     </span>
                   </a>
                 </li>
@@ -93,85 +105,48 @@ function Contact() {
               <div className="grid gap-x-8 gap-y-6 sm:grid-cols-2">
                 <label className="block" htmlFor="name">
                   <span className="mb-1 block text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-500">
-                    Nom complet
+                    {t.contact.name}
                   </span>
-                  <input
-                    id="name"
-                    name="name"
-                    type="text"
-                    required
-                    maxLength={100}
-                    autoComplete="name"
-                    placeholder="Votre nom"
-                    className="field"
-                  />
+                  <input id="name" name="name" type="text" required maxLength={100} autoComplete="name" placeholder={t.contact.namePlaceholder} className="field" />
                 </label>
 
                 <label className="block" htmlFor="email">
                   <span className="mb-1 block text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-500">
-                    Email
+                    {t.contact.email}
                   </span>
-                  <input
-                    id="email"
-                    name="email"
-                    type="email"
-                    required
-                    maxLength={150}
-                    autoComplete="email"
-                    placeholder="vous@email.com"
-                    className="field"
-                  />
+                  <input id="email" name="email" type="email" required maxLength={150} autoComplete="email" placeholder={t.contact.emailPlaceholder} className="field" />
                 </label>
               </div>
 
               <label className="mt-8 block" htmlFor="subject">
                 <span className="mb-1 block text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-500">
-                  Sujet
+                  {t.contact.subject}
                 </span>
-                <input
-                  id="subject"
-                  name="subject"
-                  type="text"
-                  required
-                  maxLength={150}
-                  placeholder="Ex : développement d'une application web"
-                  className="field"
-                />
+                <input id="subject" name="subject" type="text" required maxLength={150} placeholder={t.contact.subjectPlaceholder} className="field" />
               </label>
 
               <label className="mt-8 block" htmlFor="message">
                 <span className="mb-1 block text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-500">
-                  Message
+                  {t.contact.message}
                 </span>
-                <textarea
-                  id="message"
-                  name="message"
-                  required
-                  rows={5}
-                  maxLength={2000}
-                  placeholder="Parlez-moi de votre projet..."
-                  className="field resize-none"
-                />
+                <textarea id="message" name="message" required rows={5} maxLength={2000} placeholder={t.contact.messagePlaceholder} className="field resize-none" />
               </label>
 
-              {/* Honeypot : masqué des utilisateurs et des lecteurs d'écran. */}
               <div className="sr-only" aria-hidden="true">
-                <label htmlFor="website">Ne pas remplir ce champ</label>
+                <label htmlFor="website">{t.contact.honeypot}</label>
                 <input id="website" name="website" type="text" tabIndex={-1} autoComplete="off" />
               </div>
 
               <div className="mt-8 flex flex-wrap items-center gap-5">
                 <button type="submit" className="btn-primary">
-                  Préparer le message
+                  {t.contact.submit}
                   <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                 </button>
-                <p className="max-w-xs text-xs leading-relaxed text-slate-500">
-                  Le formulaire ouvre WhatsApp avec votre message déjà rédigé&nbsp;; vous gardez la main sur l’envoi.
-                </p>
+                <p className="max-w-xs text-xs leading-relaxed text-slate-500">{t.contact.note}</p>
               </div>
 
               <p className="mt-4 min-h-[1.5rem] text-sm text-accent-indigo" role="status" aria-live="polite">
-                {sent ? 'Message prêt dans WhatsApp — validez l’envoi dans l’application.' : ''}
+                {sent ? t.contact.sent : ''}
               </p>
             </form>
           </Reveal>
@@ -179,10 +154,10 @@ function Contact() {
 
         <div className="mt-20 border-t border-[rgb(var(--rule))] pt-8 text-center">
           <p className="font-display text-3xl italic tracking-[-0.02em] text-white sm:text-4xl">
-            Mamadou <span className="text-accent-indigo">Thiam</span>
+            {t.contact.signature[0]}<span className="text-accent-indigo">{t.contact.signature[1]}</span>
           </p>
           <p className="mt-3 text-xs uppercase tracking-[0.2em] text-slate-500">
-            Ingénierie système · Développement · Transmission
+            {t.contact.signatureTag}
           </p>
         </div>
       </div>

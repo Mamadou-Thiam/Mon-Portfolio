@@ -34,7 +34,9 @@ export const profile = {
   whatsappHref: 'https://wa.me/221761333209',
   location: 'Dakar, Sénégal',
   cv: '/Mamadou_THIAM_CV_DEV.pdf',
-  linkedin: 'https://www.linkedin.com/in/mamadou-thiam-309682255',
+  linkedin: 'https://www.linkedin.com/in/mamadou-t-309682255/',
+  phone2: '76 133 32 09',
+  phone2Href: 'tel:+221761333209',
   github: 'https://github.com/Mamadou-Thiam',
   avatar: '/assets/momo.jpeg',
 };
