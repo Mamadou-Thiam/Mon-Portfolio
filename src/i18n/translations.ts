@@ -5,6 +5,7 @@ import cmasCover from '../assets/cmas.png';
 import jumellesCover from '../assets/jumelles.png';
 import lominaCover from '../assets/lomina.png';
 import ndiouroulCover from '../assets/ndiouroul.png';
+import sentechCover from '../assets/sentech.png';
 import type { Lang } from './LanguageContext';
 
 export interface NavLink {
@@ -182,6 +183,7 @@ const fr = {
       'Ndiouroul Voyage',
       'Jumelles Amar',
       'Lomina Group',
+      'SEN TECH',
     ],
     items: [
       { title: 'SenPrix', description: 'Plateforme de surveillance et de comparaison des prix des produits de première nécessité au Sénégal.', problem: 'Comparer les prix et repérer les meilleures offres sur une même place.', tags: ['React.js', 'Node.js', 'MongoDB', 'Docker', 'API REST'], category: 'Applications web' as ProjectCategory, context: 'Projet freelance', url: 'https://senprix-web.onrender.com' },
@@ -195,7 +197,7 @@ const fr = {
       { title: 'ABN Immobilier & Investissement', description: "Plateforme immobilière au Sénégal : présentation des biens, investissement et accompagnement à l'achat et à la location.", problem: 'Présenter l’offre immobilière et accompagner les projets d’investissement.', tags: ['React.js', 'Node.js', 'MongoDB'], category: 'Applications web' as ProjectCategory, url: 'https://abn-immo.com/', image: abnCover, highlight: true },
       { title: 'Ndiouroul Voyage', description: "Site d'une agence de voyages et de tourisme : offres, séjours, circuits et réservation en ligne.", problem: 'Présenter les offres et permettre une réservation en ligne.', tags: ['React.js', 'Tourisme', 'Web'], category: 'Applications web' as ProjectCategory, url: 'https://www.ndiouroulvoyage.com/', image: ndiouroulCover, highlight: true },
       { title: 'Lomina Group', description: "Site vitrine de Lomina Group (Lomina International Links) : relations internationales, grands projets d'infrastructure, marinas et développement urbain.", problem: 'Présenter les activités et les projets du groupe avec une navigation claire et un accès direct au contact.', tags: ['React.js', 'Web Design', 'SEO'], category: 'Applications web' as ProjectCategory, context: 'Projet freelance', url: 'https://lomina-group.com/', image: lominaCover, highlight: true },
-      { title: 'SEN TECH', description: 'Plateforme éducative pour l’apprentissage en ligne : cours et suivi de progression.', problem: 'Rendre l’apprentissage en ligne accessible et suivre la progression des apprenants.', tags: ['React.js', 'Node.js', 'MongoDB'], category: 'Applications web' as ProjectCategory, url: 'https://sen-tech-frontend.onrender.com/' },
+      { title: 'SEN TECH', description: 'Plateforme éducative pour l’apprentissage en ligne : cours et suivi de progression.', problem: 'Rendre l’apprentissage en ligne accessible et suivre la progression des apprenants.', tags: ['React.js', 'Node.js', 'MongoDB'], category: 'Applications web' as ProjectCategory, url: 'https://sen-tech-frontend.onrender.com/', image: sentechCover, highlight: true },
       { title: 'Portfolio Mame Penda', description: 'Portfolio personnel présentant les compétences et réalisations d’une designer créative.', problem: 'Mettre en valeur un travail créatif dans une interface sobre et lisible.', tags: ['React.js', 'Tailwind CSS', 'Vite'], category: 'Applications web' as ProjectCategory },
       { title: 'Njek', description: 'Logiciel de gestion de stock : inventaires, entrées/sorties et commandes fournisseurs.', problem: 'Suivre les stocks et les mouvements de marchandises sans tableur dispersé.', tags: ['Python', 'SQLite', 'Tkinter'], category: 'Gestion métier' as ProjectCategory },
       { title: 'Serveur FreeNAS', description: "Déploiement d'une solution de stockage réseau (NAS) pour la centralisation et la sécurisation des données.", problem: 'Centraliser les données et mettre en place une sauvegarde réseau fiable.', tags: ['FreeNAS', 'Storage', 'Réseau'], category: 'Cloud & infrastructure' as ProjectCategory },
@@ -406,6 +408,7 @@ const en: typeof fr = {
       'Ndiouroul Voyage',
       'Jumelles Amar',
       'Lomina Group',
+      'SEN TECH',
     ],
     items: [
       { title: 'SenPrix', description: 'A platform for monitoring and comparing prices of essential goods in Senegal.', problem: 'Compare prices and spot the best deals in one place.', tags: ['React.js', 'Node.js', 'MongoDB', 'Docker', 'API REST'], category: 'Applications web' as ProjectCategory, context: 'Freelance project', url: 'https://senprix-web.onrender.com' },
@@ -419,7 +422,7 @@ const en: typeof fr = {
       { title: 'ABN Immobilier & Investissement', description: 'Real estate platform in Senegal: property listings, investment, and support for buying and renting.', problem: 'Present real estate offerings and support investment projects.', tags: ['React.js', 'Node.js', 'MongoDB'], category: 'Applications web' as ProjectCategory, url: 'https://abn-immo.com/', image: abnCover, highlight: true },
       { title: 'Ndiouroul Voyage', description: 'Travel and tourism agency website: offers, stays, tours, and online booking.', problem: 'Present offers and enable online booking.', tags: ['React.js', 'Tourism', 'Web'], category: 'Applications web' as ProjectCategory, url: 'https://www.ndiouroulvoyage.com/', image: ndiouroulCover, highlight: true },
       { title: 'Lomina Group', description: 'Showcase website for Lomina Group (Lomina International Links): international relations, major infrastructure projects, marinas, and urban development.', problem: 'Present the group’s activities and projects with clear navigation and direct contact access.', tags: ['React.js', 'Web Design', 'SEO'], category: 'Applications web' as ProjectCategory, context: 'Freelance project', url: 'https://lomina-group.com/', image: lominaCover, highlight: true },
-      { title: 'SEN TECH', description: 'Educational platform for online learning: courses and progress tracking.', problem: 'Make online learning accessible and track learner progress.', tags: ['React.js', 'Node.js', 'MongoDB'], category: 'Applications web' as ProjectCategory, url: 'https://sen-tech-frontend.onrender.com/' },
+      { title: 'SEN TECH', description: 'Educational platform for online learning: courses and progress tracking.', problem: 'Make online learning accessible and track learner progress.', tags: ['React.js', 'Node.js', 'MongoDB'], category: 'Applications web' as ProjectCategory, url: 'https://sen-tech-frontend.onrender.com/', image: sentechCover, highlight: true },
       { title: 'Portfolio Mame Penda', description: 'Personal portfolio showcasing the skills and work of a creative designer.', problem: 'Highlight creative work in a clean, readable interface.', tags: ['React.js', 'Tailwind CSS', 'Vite'], category: 'Applications web' as ProjectCategory },
       { title: 'Njek', description: 'Inventory management software: stock, inbound/outbound movements, and supplier orders.', problem: 'Track inventory and goods movements without scattered spreadsheets.', tags: ['Python', 'SQLite', 'Tkinter'], category: 'Gestion métier' as ProjectCategory },
       { title: 'Serveur FreeNAS', description: 'Deployment of a network storage (NAS) solution for data centralization and security.', problem: 'Centralize data and set up reliable network backup.', tags: ['FreeNAS', 'Storage', 'Network'], category: 'Cloud & infrastructure' as ProjectCategory },

@@ -5,6 +5,7 @@ import cmasCover from '../assets/cmas.png';
 import jumellesCover from '../assets/jumelles.png';
 import lominaCover from '../assets/lomina.png';
 import ndiouroulCover from '../assets/ndiouroul.png';
+import sentechCover from '../assets/sentech.png';
 
 export interface NavLink {
   id: string;
@@ -104,6 +105,7 @@ export const highlightedProjectTitles = [
   'Ndiouroul Voyage',
   'Jumelles Amar',
   'Lomina Group',
+  'SEN TECH',
 ];
 
 export type ProjectCategory = 'Applications web' | 'Gestion métier' | 'Cloud & infrastructure';
@@ -246,6 +248,8 @@ export const projects: Project[] = [
     tags: ['React.js', 'Node.js', 'MongoDB'],
     category: 'Applications web',
     url: 'https://sen-tech-frontend.onrender.com/',
+    image: sentechCover,
+    highlight: true,
   },
   {
     title: 'Portfolio Mame Penda',
