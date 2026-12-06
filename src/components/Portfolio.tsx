@@ -1,6 +1,6 @@
 import { ArrowUpRight } from 'lucide-react';
 import { useLanguage } from '../i18n/LanguageContext';
-import { getTranslations, type Project, type ProjectCategory } from '../i18n/translations';
+import { getTranslations, type Project } from '../i18n/translations';
 import SectionHeading from './ui/SectionHeading';
 import Reveal from './ui/Reveal';
 
@@ -82,13 +82,6 @@ function Portfolio() {
     .map((title) => projects.find((project) => project.title === title))
     .filter((project): project is Project => Boolean(project));
   const others = projects.filter((project) => !project.highlight);
-  const categoryOrder: ProjectCategory[] = ['Applications web', 'Gestion métier', 'Cloud & infrastructure'];
-  const groupedOthers = categoryOrder
-    .map((category) => ({
-      category,
-      items: others.filter((project) => project.category === category),
-    }))
-    .filter((group) => group.items.length > 0);
 
   return (
     <section id="portfolio" className="section rule-top">
@@ -137,46 +130,63 @@ function Portfolio() {
                 {t.portfolio.othersCount(others.length)}
               </span>
             </div>
-            <div className="mt-6 space-y-10">
-              {groupedOthers.map(({ category, items }) => (
-                <div key={category}>
-                  <div className="flex items-baseline justify-between gap-4 border-b border-[rgb(var(--rule))] pb-3">
-                    <h4 className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-400">
-                      {t.portfolio.categoryLabels[category]}
+
+            <ul className="mt-6 grid border-t border-[rgb(var(--rule))] md:grid-cols-2 md:gap-x-10 xl:grid-cols-3">
+              {others.map((project) => {
+                const content = (
+                  <>
+                    <div className="flex items-start justify-between gap-4">
+                      <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-500">
+                        {project.context ?? t.portfolio.categoryLabels[project.category]}
+                      </p>
+                      {project.url ? (
+                        <ArrowUpRight
+                          className="h-4 w-4 shrink-0 text-slate-500 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent-indigo"
+                          aria-hidden="true"
+                        />
+                      ) : null}
+                    </div>
+
+                    <h4 className="mt-3 font-display text-lg leading-tight tracking-[-0.01em] text-white">
+                      {project.title}
                     </h4>
-                    <span className="shrink-0 text-xs tabular-nums text-slate-400">
-                      {t.portfolio.othersCount(items.length)}
+
+                    <p className="mt-2 text-sm leading-[1.7] text-slate-400">
+                      {project.description}
+                    </p>
+
+                    <p className="mt-4 text-xs leading-relaxed text-slate-500">
+                      {project.tags.join(' · ')}
+                    </p>
+
+                    <span className={`mt-5 inline-flex items-center gap-2 text-sm ${project.url ? 'text-white transition-colors duration-200 group-hover:text-accent-indigo' : 'text-slate-500'}`}>
+                      {project.url ? t.portfolio.viewProject : t.portfolio.localProject}
+                      {project.url && <ArrowUpRight className="h-4 w-4" aria-hidden="true" />}
                     </span>
-                  </div>
-                  <ul>
-                    {items.map((project) => (
-                      <li key={project.title} className="border-b border-[rgb(var(--rule))]">
-                        <div className="group flex flex-col gap-2 py-4 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
-                          <div className="min-w-0">
-                            <p className="font-display text-lg text-white">{project.title}</p>
-                            <p className="mt-1 text-xs text-slate-400">{project.tags.join(' · ')}</p>
-                          </div>
-                          <div className="flex shrink-0 items-center gap-5">
-                            {project.url && (
-                              <a
-                                href={project.url}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                aria-label={t.portfolio.viewProjectAria(project.title)}
-                                className="text-slate-400 transition-colors hover:text-accent-indigo"
-                              >
-                                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                              </a>
-                            )}
-                            {!project.url && <span className="text-xs text-slate-400">{t.portfolio.localProject}</span>}
-                          </div>
-                        </div>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </div>
+                  </>
+                );
+
+                return (
+                  <li key={project.title} className="border-b border-[rgb(var(--rule))]">
+                    {project.url ? (
+                      <a
+                        href={project.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={t.portfolio.viewProjectAria(project.title)}
+                        className="group flex h-full flex-col py-6"
+                      >
+                        {content}
+                      </a>
+                    ) : (
+                      <article className="flex h-full flex-col py-6">
+                        {content}
+                      </article>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
           </div>
         </Reveal>
       </div>
